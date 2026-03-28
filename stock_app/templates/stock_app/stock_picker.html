@@ -1,0 +1,30 @@
+{% extends "stock_app/base.html" %} {% load static %} {% block title %} Stock
+Picker {% endblock title %} {% block css %}
+<style></style>
+{% endblock css %} {% block body %}
+<div class="container">
+  <h1>Live Stock Picker</h1>
+  <p>Select your favourite stocks.</p>
+  <form action="/tracker">
+    <label for="stockpicker">Select Stocks:</label>
+    <select
+      class="form-select"
+      form-select-lg
+      mb-3
+      multiple
+      aria-label="Multiple select example"
+      name="stockpicker"
+    >
+      {% for store_picker in stock_pickers %}
+      <option value="{{store_picker}}">{{ store_picker }}</option>
+      {% endfor %}
+    </select>
+    <br />
+    <div class="d-grid gap-2">
+      <input ="submit" class="btn btn-primary" type="submit" value="Submit" />
+    </div>
+  </form>
+</div>
+{% endblock body %} {% block js %}
+<script></script>
+{% endblock js %}
